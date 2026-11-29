@@ -19,9 +19,12 @@ src/
 ├── main.jsx                 ponto de entrada
 ├── index.css                Tailwind + tema com as cores do Rachô
 ├── App.jsx                  rotas
+├── utils.js                 endereço da API e formatação de data
 ├── pages/
-│   ├── Layout.jsx           barra do topo + página atual
-│   └── Buscar.jsx           lista de caronas (GET /carona)
+│   ├── Layout.jsx           topo, navegação e página atual
+│   ├── Buscar.jsx           lista de caronas (GET /carona)
+│   ├── Detalhe.jsx          uma carona (GET /carona/:id)
+│   └── Oferecer.jsx         formulário (em construção)
 └── components/
-    └── CardCarona.jsx       um card de carona
+    └── CardCarona.jsx       um card de carona (link para o detalhe)
 ```

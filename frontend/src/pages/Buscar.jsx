@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import CardCarona from '../components/CardCarona';
-
-// Endereço do back-end (precisa estar rodando: cd backend && npm start)
-const API = 'http://localhost:3000';
+import { API } from '../utils';
 
 function Buscar() {
     // Estado: os dados que a tela mostra. Quando mudam, o React redesenha a tela.

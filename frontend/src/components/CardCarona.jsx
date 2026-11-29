@@ -1,13 +1,14 @@
+import { Link } from 'react-router';
+import { formatarData } from '../utils';
+
 // Um card de carona. Recebe a carona por "props" e só mostra os dados.
-
-// Converte "2026-09-25" em "25/09/2026"
-function formatarData(data) {
-    return data.split('-').reverse().join('/');
-}
-
+// O card inteiro é um <Link>: ao clicar, vai para /carona/<id> sem recarregar a página.
 function CardCarona({ carona }) {
     return (
-        <article className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col gap-3">
+        <Link
+            to={'/carona/' + carona.id}
+            className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col gap-3 transition hover:shadow-md hover:-translate-y-0.5"
+        >
             <div className="flex items-start justify-between gap-3">
                 <div>
                     <p className="text-sm text-texto-fraco">Motorista</p>
@@ -22,7 +23,7 @@ function CardCarona({ carona }) {
                 <span>{formatarData(carona.data)}</span>
                 <span>{carona.vagas} {carona.vagas === 1 ? 'vaga' : 'vagas'}</span>
             </div>
-        </article>
+        </Link>
     );
 }
 
