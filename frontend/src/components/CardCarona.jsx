@@ -17,7 +17,7 @@ function CardCarona({ carona }) {
                 <p className="font-titulo font-bold text-xl text-petroleo">R$ {carona.preco}</p>
             </div>
 
-            <p className="font-titulo font-semibold text-lg">São Carlos → {carona.destino}</p>
+            <p className="font-titulo font-semibold text-lg">{carona.origem} → {carona.destino}</p>
 
             <div className="flex gap-4 text-sm text-texto-fraco">
                 <span>{formatarData(carona.data)}</span>

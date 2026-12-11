@@ -58,7 +58,7 @@ function Detalhe() {
                     <div>
                         <p className="text-sm text-texto-fraco">{formatarData(carona.data)}</p>
                         <h1 className="font-titulo font-bold text-2xl text-petroleo">
-                            São Carlos → {carona.destino}
+                            {carona.origem} → {carona.destino}
                         </h1>
                     </div>
 

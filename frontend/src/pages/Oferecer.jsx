@@ -10,6 +10,7 @@ function Oferecer() {
     // Um único estado guarda todos os campos do formulário
     const [form, setForm] = useState({
         motorista: '',
+        origem: '',
         destino: '',
         data: '',
         vagas: '',
@@ -62,10 +63,17 @@ function Oferecer() {
                     <input name="motorista" value={form.motorista} onChange={aoMudar} required className={estiloCampo} />
                 </label>
 
-                <label className="flex flex-col gap-1">
-                    <span className="text-sm font-medium">Destino (saindo de São Carlos)</span>
-                    <input name="destino" value={form.destino} onChange={aoMudar} required placeholder="Ex.: Campinas" className={estiloCampo} />
-                </label>
+                {/* Origem e destino: empilhados no celular, lado a lado a partir de 640px */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="flex flex-col gap-1">
+                        <span className="text-sm font-medium">Saindo de</span>
+                        <input name="origem" value={form.origem} onChange={aoMudar} required placeholder="Ex.: São Carlos" className={estiloCampo} />
+                    </label>
+                    <label className="flex flex-col gap-1">
+                        <span className="text-sm font-medium">Indo para</span>
+                        <input name="destino" value={form.destino} onChange={aoMudar} required placeholder="Ex.: Campinas" className={estiloCampo} />
+                    </label>
+                </div>
 
                 {/* Data, vagas e preço: empilhados no celular, 3 colunas a partir de 640px */}
                 <div className="grid gap-4 sm:grid-cols-3">

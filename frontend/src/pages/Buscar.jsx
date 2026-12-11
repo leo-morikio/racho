@@ -8,23 +8,24 @@ function Buscar() {
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState(false);
 
-    // O que está digitado no campo "Indo para". O campo é "controlado":
-    // ele mostra o valor deste estado, e cada tecla digitada atualiza o estado.
+    // O que está digitado nos campos "Saindo de" e "Indo para". Os campos são "controlados":
+    // cada um mostra o valor do seu estado, e cada tecla digitada atualiza o estado.
+    const [origem, setOrigem] = useState('');
     const [destino, setDestino] = useState('');
 
-    // Busca as caronas no back-end. Se vier um destino, manda como filtro na URL:
-    //   GET /carona                  (sem filtro)
-    //   GET /carona?destino=campinas (com filtro)
-    async function buscarCaronas(filtro) {
+    // Busca as caronas no back-end, mandando na URL só os filtros preenchidos:
+    //   GET /carona                                  (sem filtro)
+    //   GET /carona?origem=campinas&destino=paulo    (com filtros)
+    async function buscarCaronas(filtroOrigem, filtroDestino) {
         setCarregando(true);
         setErro(false);
         try {
-            let url = API + '/carona';
-            if (filtro) {
-                // encodeURIComponent protege acentos e espaços (ex.: "Ribeirão Preto")
-                url = url + '?destino=' + encodeURIComponent(filtro);
-            }
-            const response = await fetch(url);
+            // URLSearchParams monta o "?origem=...&destino=..." e cuida de acentos e espaços
+            const parametros = new URLSearchParams();
+            if (filtroOrigem) parametros.append('origem', filtroOrigem);
+            if (filtroDestino) parametros.append('destino', filtroDestino);
+
+            const response = await fetch(API + '/carona?' + parametros.toString());
             setCaronas(await response.json());
         } catch (e) {
             console.log(e);
@@ -36,13 +37,13 @@ function Buscar() {
 
     // Ao abrir a tela, busca todas as caronas (sem filtro)
     useEffect(() => {
-        buscarCaronas('');
+        buscarCaronas('', '');
     }, []);
 
     // Ao enviar o formulário (clicar em Buscar ou apertar Enter)
     function aoBuscar(evento) {
         evento.preventDefault();   // impede o navegador de recarregar a página
-        buscarCaronas(destino);
+        buscarCaronas(origem, destino);
     }
 
     return (
@@ -51,6 +52,16 @@ function Buscar() {
 
             {/* Formulário de busca: no celular empilhado, a partir de 640px em linha */}
             <form onSubmit={aoBuscar} className="flex flex-col sm:flex-row gap-3 bg-white rounded-2xl border border-slate-200 p-4">
+                <label className="flex-1 flex flex-col gap-1">
+                    <span className="text-sm font-medium">Saindo de</span>
+                    <input
+                        type="text"
+                        value={origem}
+                        onChange={e => setOrigem(e.target.value)}
+                        placeholder="Ex.: São Carlos"
+                        className="border border-slate-300 rounded-xl px-3 py-2 focus:outline-2 focus:outline-laranja"
+                    />
+                </label>
                 <label className="flex-1 flex flex-col gap-1">
                     <span className="text-sm font-medium">Indo para</span>
                     <input
