@@ -22,9 +22,9 @@ src/
 ├── utils.js                 endereço da API e formatação de data
 ├── pages/
 │   ├── Layout.jsx           topo, navegação e página atual
-│   ├── Buscar.jsx           lista de caronas (GET /carona)
+│   ├── Buscar.jsx           busca por destino e lista (GET /carona?destino=)
 │   ├── Detalhe.jsx          uma carona (GET /carona/:id)
-│   └── Oferecer.jsx         formulário (em construção)
+│   └── Oferecer.jsx         formulário que cria carona (POST /carona)
 └── components/
     └── CardCarona.jsx       um card de carona (link para o detalhe)
 ```
