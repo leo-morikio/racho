@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { API } from '../utils';
+import BotaoLocalizacao from '../components/BotaoLocalizacao';
 
 // Classes repetidas nos campos do formulário
 const estiloCampo = 'border border-slate-300 rounded-xl px-3 py-2 focus:outline-2 focus:outline-laranja';
@@ -65,10 +66,14 @@ function Oferecer() {
 
                 {/* Origem e destino: empilhados no celular, lado a lado a partir de 640px */}
                 <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="flex flex-col gap-1">
-                        <span className="text-sm font-medium">Saindo de</span>
-                        <input name="origem" value={form.origem} onChange={aoMudar} required placeholder="Ex.: São Carlos" className={estiloCampo} />
-                    </label>
+                    <div className="flex flex-col gap-1">
+                        <label className="flex flex-col gap-1">
+                            <span className="text-sm font-medium">Saindo de</span>
+                            <input name="origem" value={form.origem} onChange={aoMudar} required placeholder="Ex.: São Carlos" className={estiloCampo} />
+                        </label>
+                        {/* Preenche só a origem, mantendo o resto do formulário como está */}
+                        <BotaoLocalizacao aoEncontrar={cidade => setForm(atual => ({ ...atual, origem: cidade }))} />
+                    </div>
                     <label className="flex flex-col gap-1">
                         <span className="text-sm font-medium">Indo para</span>
                         <input name="destino" value={form.destino} onChange={aoMudar} required placeholder="Ex.: Campinas" className={estiloCampo} />

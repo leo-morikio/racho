@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CardCarona from '../components/CardCarona';
+import BotaoLocalizacao from '../components/BotaoLocalizacao';
 import { API } from '../utils';
 
 function Buscar() {
@@ -52,16 +53,20 @@ function Buscar() {
 
             {/* Formulário de busca: no celular empilhado, a partir de 640px em linha */}
             <form onSubmit={aoBuscar} className="flex flex-col sm:flex-row gap-3 bg-white rounded-2xl border border-slate-200 p-4">
-                <label className="flex-1 flex flex-col gap-1">
-                    <span className="text-sm font-medium">Saindo de</span>
-                    <input
-                        type="text"
-                        value={origem}
-                        onChange={e => setOrigem(e.target.value)}
-                        placeholder="Ex.: São Carlos"
-                        className="border border-slate-300 rounded-xl px-3 py-2 focus:outline-2 focus:outline-laranja"
-                    />
-                </label>
+                <div className="flex-1 flex flex-col gap-1">
+                    <label className="flex flex-col gap-1">
+                        <span className="text-sm font-medium">Saindo de</span>
+                        <input
+                            type="text"
+                            value={origem}
+                            onChange={e => setOrigem(e.target.value)}
+                            placeholder="Ex.: São Carlos"
+                            className="border border-slate-300 rounded-xl px-3 py-2 focus:outline-2 focus:outline-laranja"
+                        />
+                    </label>
+                    {/* Preenche "Saindo de" com a cidade onde o usuário está */}
+                    <BotaoLocalizacao aoEncontrar={setOrigem} />
+                </div>
                 <label className="flex-1 flex flex-col gap-1">
                     <span className="text-sm font-medium">Indo para</span>
                     <input
@@ -74,7 +79,7 @@ function Buscar() {
                 </label>
                 <button
                     type="submit"
-                    className="sm:self-end bg-laranja hover:bg-laranja-escuro text-white font-titulo font-semibold rounded-xl px-6 py-2"
+                    className="sm:self-center bg-laranja hover:bg-laranja-escuro text-white font-titulo font-semibold rounded-xl px-6 py-2"
                 >
                     Buscar
                 </button>
