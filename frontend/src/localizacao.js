@@ -1,8 +1,8 @@
 // Localização do usuário (R6: Geolocation API do navegador)
 //
 // O navegador só informa latitude e longitude. Para transformar isso no nome de
-// uma cidade, comparamos com uma lista de cidades da região e escolhemos a mais
-// próxima. Assim não dependemos de nenhum serviço externo.
+// uma cidade, perguntamos ao Nominatim (OpenStreetMap). Se ele não responder,
+// usamos como reserva a cidade mais próxima de uma lista local.
 
 const CIDADES = [
     { nome: 'São Carlos', lat: -22.0087, lon: -47.8909 },
@@ -39,6 +39,22 @@ function cidadeMaisProxima(lat, lon) {
     return menorDistancia <= DISTANCIA_MAXIMA ? maisProxima.nome : null;
 }
 
+// Pergunta ao Nominatim (OpenStreetMap) qual é a cidade dessas coordenadas
+// (geocodificação reversa, como no exemplo do professor). Devolve null se falhar.
+async function cidadePeloNominatim(lat, lon) {
+    try {
+        const url = 'https://nominatim.openstreetmap.org/reverse?format=json&accept-language=pt-BR'
+            + '&lat=' + lat + '&lon=' + lon;
+        const response = await fetch(url);
+        const dados = await response.json();
+        const endereco = dados.address || {};
+        return endereco.city || endereco.town || endereco.municipality || endereco.village || null;
+    } catch (e) {
+        console.log(e);
+        return null;   // sem internet ou serviço fora do ar
+    }
+}
+
 // Pede a localização ao navegador e devolve (Promise) o nome da cidade.
 // O navegador mostra ao usuário o pedido de permissão de localização.
 export function obterCidadeAtual() {
@@ -50,9 +66,11 @@ export function obterCidadeAtual() {
 
         navigator.geolocation.getCurrentPosition(
             // Deu certo: o navegador entrega a posição
-            (posicao) => {
+            async (posicao) => {
                 const { latitude, longitude } = posicao.coords;
-                const cidade = cidadeMaisProxima(latitude, longitude);
+                // 1º tenta o Nominatim; se falhar, usa a cidade mais próxima da lista local
+                const cidade = (await cidadePeloNominatim(latitude, longitude))
+                    || cidadeMaisProxima(latitude, longitude);
                 if (cidade) {
                     resolve(cidade);
                 } else {
